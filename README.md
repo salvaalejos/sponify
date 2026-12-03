@@ -22,6 +22,7 @@ Sistema de recomendación musical desarrollado en **Prolog** (`sponify.pl`) que 
 - [Estructura del repositorio](#estructura-del-repositorio)
 - [Funcionamiento del motor lógico](#funcionamiento-del-motor-lógico)
 - [Ejecución del proyecto principal](#ejecución-del-proyecto-principal)
+- [Resultados esperados](#resultados-esperados)
 - [Extra: Interfaz gráfica y archivo sponify_2.pl](#extra-interfaz-gráfica-y-archivo-sponify_2pl)
 - [Evidencias](#evidencias)
 
@@ -105,6 +106,22 @@ El archivo principal [`sponify.pl`](./sponify.pl) se organiza en tres secciones:
 
 ---
 
+## Resultados esperados
+
+Al ejecutar las consultas principales en `sponify.pl` con la base de conocimiento inicial, los resultados esperados son los siguientes:
+
+| Consulta | Perfil | Géneros de interés inferidos | Coincidencias | Recomendaciones esperadas |
+| :--- | :--- | :--- | :---: | :--- |
+| `recomendar(salvador).` | **Salvador** | `banda`, `bolero`, `corridos_tumbados`, `mariachi`, `pop_latino`, `ranchera`, `regional_mexicano`, `romantico`, `sad_sierreno`, `synth_pop`, `urbano` | 3 | Éxtasis, Un Millón de Primaveras, Lo Legal, Bipolar, El Rey *(empate)* |
+| `recomendar(maria).` | **María** | `indie_pop`, `pop_ingles`, `pop_latino`, `romantico`, `teen_pop`, `urbano` | 3 | Éxtasis |
+| `recomendar(mariana).` | **Mariana** | `banda`, `bolero`, `mariachi`, `ranchera`, `regional_mexicano`, `romantico` | 3 | Un Millón de Primaveras, Cien Años, El Rey *(empate)* |
+| `recomendar(david).` | **David** | `dembow`, `electro_house`, `electronica`, `perreo`, `pop_ingles`, `urbano` | 3 | Titanium |
+| `recomendar(martin).` | **Martín** | `jazz`, `rock_clasico` | 0 | *No se encontraron recomendaciones.* |
+| `recomendar(julian).` | *(Inexistente)* | — | — | *El perfil no existe: julian* |
+| `generos_de_interes(salvador, Generos).` | **Salvador** | Lista ordenada sin duplicados de los 11 géneros de interés | — | `Generos = [banda, bolero, ..., urbano]` |
+
+---
+
 ## Extra: Interfaz gráfica y archivo sponify_2.pl
 
 > Esta sección corresponde únicamente a un **extra opcional** desarrollado para ampliar la utilidad y facilitar la interacción visual con el proyecto. El núcleo del proyecto sigue siendo `sponify.pl`.
@@ -150,4 +167,25 @@ La aplicación de escritorio en Python ([`sponify_UI.py`](./sponify_UI.py)) se c
 
 ## Evidencias
 
-Las capturas de pantalla y evidencias de ejecución y pruebas del proyecto se encuentran almacenadas en la carpeta [`evidencias/`](./evidencias/).
+Las capturas de pantalla y evidencias de ejecución de las consultas en SWI-Prolog se encuentran almacenadas en la carpeta [`evidencias/`](./evidencias/):
+
+### `?- recomendar(salvador).`
+![Evidencia de recomendar(salvador)](evidencias/img.png)
+
+### `?- recomendar(maria).`
+![Evidencia de recomendar(maria)](evidencias/img_1.png)
+
+### `?- recomendar(mariana).`
+![Evidencia de recomendar(mariana)](evidencias/img_2.png)
+
+### `?- recomendar(david).`
+![Evidencia de recomendar(david)](evidencias/img_3.png)
+
+### `?- recomendar(martin).` (caso sin coincidencias)
+![Evidencia de recomendar(martin)](evidencias/img_4.png)
+
+### `?- recomendar(julian).` (perfil inexistente)
+![Evidencia de recomendar(julian)](evidencias/img_5.png)
+
+### `?- generos_de_interes(salvador, Generos).`
+![Evidencia de generos_de_interes(salvador, Generos)](evidencias/img_6.png)
